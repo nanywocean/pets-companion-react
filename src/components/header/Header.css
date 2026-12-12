@@ -1,0 +1,47 @@
+/* CABEÇALHO */
+.home_cabecalho {
+    background-color: #fff;
+    padding: 12px 0;
+}
+
+.cabecalho_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home_cabecalho img {
+    width: 50px;
+    height: 50px;
+    /* background-color: #1c2b4a; espaço da logo */
+}
+
+.nav_cabecalho {
+    display: flex;
+    gap: 20px;
+}
+
+/* CABEÇALHO COM BUSCA E CARRINHO */
+.cabecalho_container {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.busca {
+    flex: 1;
+    max-width: 320px;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: #fff6ee;
+}
+
+.carrinho {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1c2b4a;
+    border-radius: 50%;
+}

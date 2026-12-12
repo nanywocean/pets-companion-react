@@ -1,0 +1,202 @@
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* o main cresce e empurra o footer pra baixo */
+}
+
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.icon-paw {
+    background-color: #0F2C59;
+    padding: 8px;
+    border-radius: 50%;
+    color: #FF9900;
+}
+
+.nav-link.active {
+    background-color: #FF9F1C;
+    color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Título da Página */
+.page-title-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #1A1A1A;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    color: #777777;
+    font-size: 14px;
+}
+
+.mode-toggle {
+    font-size: 14px;
+    color: #555555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mode-toggle .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.titulo_oculto {
+    position: absolute;
+    left: -9999px;
+}
+
+.container_header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.produto_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ---------- PRODUTO ---------- */
+
+.produto {
+    display: flex;
+    gap: 60px;
+    align-items: center;   /* era flex-start */
+}
+
+/* .produto {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+} */
+
+.produto_imagem {
+    width: 45%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.produto_info {
+    flex: 1;
+}
+
+.produto_info h2 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.produto_estrelas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.estrelas {
+    color: #f2b01e;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.estrelas_pequenas {
+    font-size: 12px;
+    display: block;
+}
+
+.qtd_avaliacoes {
+    font-size: 12px;
+    color: #555;
+}
+
+.produto_preco {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.produto_parcelas {
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.produto_descricao {
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.botao_carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #efb93b;
+    color: #222;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.botao_carrinho:hover {
+    background-color: #e0a622;
+}
+
+.botao_carrinho svg {
+    width: 16px;
+    height: 16px;
+    fill: #222;
+}
