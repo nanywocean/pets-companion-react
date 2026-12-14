@@ -8,11 +8,21 @@ import type { Produto } from '../../types/Produto';
 import { URL_API } from '../../services/api';
 import Card from '../../components/card/Card';
 import { Link } from 'react-router-dom';
+import { Carrot, StarCheck, TruckElectric, UserRoundCheck } from 'lucide-react';
 
 export default function Home() {
     const [produtos, setProdutos] = useState<Produto[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState('');
+    const [mostrarGato, setMostrarGato] = useState(false);
+
+    useEffect(() => {
+        const intervalo = setInterval(() => {
+            setMostrarGato((atual) => !atual);
+        }, 4000);
+
+        return () => clearInterval(intervalo);
+    }, []);
 
     useEffect(() => {
 
@@ -21,6 +31,7 @@ export default function Home() {
         produtoService.listar()
             .then((dados) => {
                 if (ativo) {
+                    console.log(dados)
                     setProdutos(dados.filter((produto) => produto.ativo));
                 }
             })
@@ -50,34 +61,59 @@ export default function Home() {
                             Cuidado premium, carinho infinito e tudo o que seu pet ama em um só
                             lugar.
                         </h2>
-                        <div className="box_beneficios">
-                            <div>
-                                <h3>Entrega rápida</h3>
-                                <p>Receba em casa com agilidade.</p>
-                            </div>
-                            <div>
-                                <h3>Qualidade premium</h3>
-                                <p>Produtos selecionados.</p>
-                            </div>
-                            <div>
-                                <h3>Cosméticos orgânicos</h3>
-                                <p>Fórmulas suaves para o pet.</p>
-                            </div>
-                            <div>
-                                <h3>4,9 / 5,0</h3>
-                                <p>Avaliação dos clientes.</p>
-                            </div>
-                        </div>
                     </div>
                     <div className="box_img_banner">
-                        <img src={cachorroBanho} alt="atendentes com cachorro" />
-                        <img src={gatoBanho} alt="gato no banho e tosa" />
+                        <img
+                            src={cachorroBanho}
+                            alt="atendentes com cachorro"
+                            className={!mostrarGato ? 'ativa' : ''}
+                        />
+                        <img
+                            src={gatoBanho}
+                            alt="gato no banho e tosa"
+                            className={mostrarGato ? 'ativa' : ''}
+                        />
                     </div>
                 </div>
             </section>
+            <section className="home_curiosidades">
+                <h2>Tudo que seu pet precisa está aqui</h2>
+                <div className="box_beneficios">
+                    <div className='card_beneficios'>
+                        <TruckElectric className='icon_lucide' />
+                        <div>
+
+                            <h3>  Entrega rápida</h3>
+                            <p>Receba em casa com agilidade.</p>
+                        </div>
+                    </div>
+                    <div className='card_beneficios'>
+                        <StarCheck className='icon_lucide' />
+                        <div>
+                            <h3>Qualidade premium</h3>
+                            <p>Produtos selecionados.</p>
+                        </div>
+                    </div>
+                    <div className='card_beneficios'>
+                        <Carrot className='icon_lucide' />
+                        <div>
+                            <h3>Cosméticos orgânicos</h3>
+                            <p>Fórmulas suaves para o pet.</p>
+                        </div>
+                    </div>
+                    <div className='card_beneficios'>
+                        <UserRoundCheck className='icon_lucide' />
+                        <div>
+                            <h3>4,9 / 5,0</h3>
+                            <p>Avaliação dos clientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
             <section className="home_container home_produtos">
                 <h2>Produtos Selecionados para o Bem-Estar do Seu Pet</h2>
-                {carregando && <p role="status">Carregando produtos...</p>}
+                {carregando && <p>Carregando produtos...</p>}
                 {erro && <p role="alert">{erro}</p>}
                 <div className="container_produtos">
                     {produtos.slice(0, 3).map((produto) => (

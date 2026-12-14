@@ -10,12 +10,19 @@
     --azul-escuro: #12385b;
     --azul-pata: #7a8d9c;
     --amarelo: #e8b93a;
+    --fonte-titulo: 'Coiny', system-ui;
+    --fonte-texto: 'Poppins', sans-serif;
 }
 
 body {
-    font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: var(--fonte-texto);
     color: var(--azul-escuro);
     background-color: var(--fundo-claro);
+}
+
+h1,
+h2 {
+    font-family: var(--fonte-titulo);
 }
 
 a {
@@ -41,50 +48,50 @@ h1 {
 /* ==================================================
    RESPONSIVO
    ================================================== */
- 
+
 @media (max-width: 700px) {
     .lista_produtos {
         grid-template-columns: repeat(2, 1fr);
     }
 }
- 
+
 @media (max-width: 368px) {
     .cabecalho_container {
         justify-content: center;
     }
- 
+
     .busca {
         order: 3;
         max-width: 100%;
         flex-basis: 100%;
     }
- 
+
     .banner_container,
     .container_produtos,
     .footer_container {
         flex-direction: column;
     }
- 
+
     .box_texto_banner h2 {
         font-size: 24px;
     }
- 
+
     .box_beneficios {
         grid-template-columns: 1fr;
     }
- 
+
     .home_produtos h2 {
         font-size: 22px;
     }
- 
+
     .lista_produtos {
         grid-template-columns: 1fr;
     }
- 
+
     .pagina_produtos h1 {
         font-size: 24px;
     }
- 
+
     .footer_container {
         text-align: center;
     }
