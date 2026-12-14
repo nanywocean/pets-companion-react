@@ -82,12 +82,14 @@ export default function DetProdutos() {
                 <img
                     className="produto_imagem"
                     src={`${URL_API}${produto.imagem}`}
-                    alt="Embalagem da Ração Natural Sabor Frango e Legumes"
+                    alt={produto.nome}
                 />
                 <div className="produto_info">
                     <h2>{produto.nome}</h2>
                     <div className="produto_estrelas">
-                        <span className="estrelas">{'★'.repeat(produto.avaliacao)}</span>
+                        <span className="estrelas">
+                            {'★'.repeat(Math.min(5, Math.max(0, Math.round(produto.avaliacao || 0))))}
+                        </span>
                     </div>
                     <p className="produto_preco">{precoFormatado}</p>
                     <p className="produto_parcelas">

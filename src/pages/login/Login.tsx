@@ -21,8 +21,8 @@ export default function Login() {
         setMensagem('');
         setEnviando(true);
         try {
-            const usuario = await authService.logar(email, senha);
-            navigate('/admProdutos')
+            await authService.logar(email, senha);
+            navigate('/admProdutos');
         } catch {
             setErro('Não foi possível entrar. Confira o e-mail, a senha e a API.');
         } finally {

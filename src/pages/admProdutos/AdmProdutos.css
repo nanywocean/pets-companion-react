@@ -202,6 +202,134 @@ textarea {
     fill: #0b2248;
 }
 
+.lista_categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.categoria_opcao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.categoria_opcao input {
+    width: auto;
+}
+
+.mensagem_erro {
+    color: #b42318;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.mensagem_sucesso {
+    color: #067647;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.acoes_formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lista_adm_card {
+    margin-top: 24px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px 16px;
+}
+
+.lista_adm_card h3 {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.lista_adm_produtos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item_adm_produto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.miniatura_adm {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.info_adm_produto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.botoes_adm_produto,
+.confirmacao_acoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.confirmacao_box {
+    background-color: #fff7ed;
+    border: 1px solid #efb93b;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.confirmacao_box p {
+    margin-bottom: 10px;
+}
+
+.botao_primario,
+.botao_secundario,
+.botao_perigo {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botao_primario {
+    background-color: #efb93b;
+    color: #0b2248;
+}
+
+.botao_secundario {
+    background-color: #e5e7eb;
+    color: #0b2248;
+}
+
+.botao_perigo {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+.sem_produtos {
+    color: #666;
+    font-size: 14px;
+}
+
 /* ---------- CELULARES MUITO PEQUENOS (até 360px) ---------- */
 
 @media (max-width: 360px) {

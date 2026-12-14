@@ -40,7 +40,7 @@ export default function Card({
                 alt={nome}
             />
 
-            <span className="estrelas">{'★'.repeat(avaliacao)}</span>
+            <span className="estrelas">{'★'.repeat(Math.min(5, Math.max(0, Math.round(avaliacao || 0))))}</span>
 
             <h3>{nome}</h3>
             <p>{descricao}</p>

@@ -21,7 +21,6 @@ export default function Home() {
         produtoService.listar()
             .then((dados) => {
                 if (ativo) {
-                    console.log(dados)
                     setProdutos(dados.filter((produto) => produto.ativo));
                 }
             })
@@ -78,6 +77,8 @@ export default function Home() {
             </section>
             <section className="home_container home_produtos">
                 <h2>Produtos Selecionados para o Bem-Estar do Seu Pet</h2>
+                {carregando && <p role="status">Carregando produtos...</p>}
+                {erro && <p role="alert">{erro}</p>}
                 <div className="container_produtos">
                     {produtos.slice(0, 3).map((produto) => (
                         <Card

@@ -6,18 +6,14 @@ export default function Header() {
     return (
         <header className="home_cabecalho">
             <div className="home_container cabecalho_container">
-                <Link to='/Login'><img src={logo} alt="logo Pet's Companion" /></Link>
                 <input type="search" className="busca" placeholder="Buscar produtos..." />
                 <nav className="nav_cabecalho">
-                      <Link to="/">Início</Link> 
+                    <Link to="/">Início</Link>
                     <Link to="/produtos">Produtos</Link>
                     <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr" target="_blank">Contato</Link>
                 </nav>
-                <a href="" className="carrinho">
-                    🛒
-                </a>
+                <Link to='/Login'><img src={logo} alt="logo Pet's Companion" /></Link>
             </div>
         </header>
-
     );
 }

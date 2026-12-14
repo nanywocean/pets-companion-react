@@ -18,7 +18,7 @@
 
 .nav_cabecalho {
     display: flex;
-    gap: 20px;
+    gap: 5vw;
 }
 
 /* CABEÇALHO COM BUSCA E CARRINHO */
