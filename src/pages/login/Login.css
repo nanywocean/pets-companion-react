@@ -1,7 +1,7 @@
 /* ---------- Layout principal (desktop: 2 colunas) ---------- */
 .login_container {
     display: flex;
-    min-height: 100px;
+    min-height: calc(100dvh - 80px);
 }
 
 .login_boasvindas,
@@ -14,54 +14,82 @@
     position: relative;
     overflow: hidden;
     background-color: var(--fundo-bege);
-    /* display: flex; */
-    align-items: center;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    height: 945px;
+    padding: 112px 64px 136px;
 }
 
 .voltar {
     position: absolute;
     top: 24px;
-    left: 24px;
+    left: 28px;
     font-size: 24px;
+    line-height: 1;
     color: var(--azul-escuro);
     text-decoration: none;
+    z-index: 3;
 }
 
 .texto_boasvindas {
-    max-width: 4200px;
-    padding: 20px;
+    position: relative;
+    max-width: 440px;
+    margin-left: 24px;
+    text-align: left;
+    z-index: 2;
 }
 
-.texto_boasvindas h1 {
-    font-size: 30px;
+.texto_boasvindas h2 {
+    font-size: 32px;
     font-weight: 700;
-    margin-bottom: 24px;
-    margin-top: 115px;
-    margin-left: 120px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: var(--azul-escuro, #1e293b);
+    position: relative;
+    z-index: 2;
 }
 
 .texto_boasvindas p {
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.5;
-    padding: 0 20px;
-    margin-left: 100px;
+    color: var(--azul-escuro);
 }
 
-/* Patas decorativas */
-.pata {
+/* Patas decorativas (usando 1 t.png) */
+.pata_direita {
     position: absolute;
-    fill: var(--azul-pata);
+    top: -195px;
+    right: -400px;
+    width: 900px;
+    transform: rotate(-115deg);
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 1;
 }
 
-/* .pata_topo {
-   
+.pata_esquerda {
+    position: absolute;
+    bottom: -200px;
+    left: -400px;
+    width: 900px;
+    transform: rotate(25deg);
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.pata_baixo {
-    
-} */
+.pata_direita img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scaleX(-1);
+}
+
+.pata_esquerda img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
 /* ---------- Lado direito ---------- */
 .login_formulario {
@@ -69,13 +97,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 40px;
-    padding: 40px;
+    gap: 28px;
+    padding: 48px 32px;
 }
 
 .login_formulario h2 {
     font-size: 35px;
-    font-weight: 850px;
+    font-weight: 800;
+    color: var(--azul-escuro);
 }
 
 .form-login {
@@ -87,7 +116,7 @@
     gap: 14px;
 }
 
-input {
+.form-login input {
     width: 100%;
     padding: 14px 18px;
     border: none;
@@ -98,16 +127,16 @@ input {
     color: var(--azul-escuro);
 }
 
-input::placeholder {
+.form-login input::placeholder {
     color: #7d7d7d;
 }
 
-input:focus {
+.form-login input:focus {
     outline: 2px solid var(--azul-escuro);
 }
 
-button {
-    margin-top: 16px;
+.form-login button {
+    margin-top: 12px;
     padding: 12px 40px;
     border: none;
     border-radius: 10px;
@@ -120,33 +149,27 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+.form-login button:hover {
     opacity: 0.9;
 }
 
-/* patas */
-
-.pata_esquerda, img{
-    display: flex;
-   justify-content: first baseline;
-   /* margin-top: 40px; */
+.login_erro {
+    color: #b91c1c;
+    font-size: 13px;
+    text-align: center;
 }
 
-.pata_direita {
-    /* top: 20px;
-    right: 20px;
-    width: 100px; */
-    /* margin-top: 25px;
-    margin-left: 676px; */
-    display: flex;
-    justify-content: end;
-    
+.login_sucesso {
+    color: #15803d;
+    font-size: 13px;
+    text-align: center;
 }
 
-/* ---------- Celular (até 768px): colunas viram uma embaixo da outra ---------- */
+/* ---------- Celular (até 768px) ---------- */
 @media (max-width: 768px) {
     .login_container {
         flex-direction: column;
+        min-height: auto;
     }
 
     .login_boasvindas,
@@ -155,27 +178,37 @@ button:hover {
     }
 
     .login_boasvindas {
-        padding: 90px 24px 100px;
+        padding: 84px 24px 108px;
+    }
+
+    .texto_boasvindas {
+        max-width: 100%;
+        margin-left: 0;
         text-align: center;
     }
 
+    .texto_boasvindas h2 {
+        font-size: 26px;
+    }
+
     .texto_boasvindas p {
-        padding: 0;
+        font-size: 16px;
     }
 
     .pata_direita {
-        width: 50px;
+        width: 110px;
+        top: 16px;
+        right: 16px;
     }
 
     .pata_esquerda {
-        width: 130px;
-        bottom: -25px;
-        left: -20px;
+        width: 135px;
+        bottom: 12px;
+        left: 16px;
     }
 
     .login_formulario {
-        flex: 1;
-        padding: 48px 24px;
-        gap: 32px;
+        padding: 40px 24px;
+        gap: 24px;
     }
 }

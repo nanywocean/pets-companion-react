@@ -1,8 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import './Login.css'
 
-import pataDireita from '../../assets/img/t 2.png'
-import pataEsquerda from '../../assets/img/t 1.png'
+import pataEsquerda from '../../assets/img/1 t.png'
 import { useState, type FormEvent } from 'react';
 import authService from '../../services/authService';
 
@@ -39,10 +38,10 @@ export default function Login() {
                 </Link>
                 {/* Pata decorativa (topo direito) */}
                 <div className="pata_direita">
-                    <img src={pataDireita} alt="" />
+                    <img src={pataEsquerda} alt="" />
                 </div>
                 <div className="texto_boasvindas">
-                    <h1>Seja bem-vindo ao Pet´s Companion!</h1>
+                    <h2>Seja bem-vindo ao Pet´s Companion!</h2>
                     <p>Crie uma conta para iniciar ou entre com uma conta existente.</p>
                 </div>
                 {/* Pata decorativa (canto inferior esquerdo) */}
