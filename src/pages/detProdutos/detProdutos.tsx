@@ -44,19 +44,19 @@ export default function DetProdutos() {
         );
     }
 
-    const precoFormatado = produto.preco.toLocaleString('pt-BR', {
+    const precoNumerico = produto.preco ?? 0;
+
+    const precoFormatado = precoNumerico.toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL',
     });
 
-    const parcelado = produto.preco / 3
+    const parcelado = precoNumerico / 3;
 
-    const precoParcelado = produto.preco != null
-        ? parcelado.toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        })
-        : null;
+    const precoParcelado = parcelado.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+    });
 
     return (
         <main>

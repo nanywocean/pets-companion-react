@@ -20,7 +20,7 @@ export default function Card({
     precoOriginal,
     avaliacao
 }: CardProps) {
-    const precoFormatado = preco.toLocaleString('pt-BR', {
+    const precoFormatado = (preco ?? 0).toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL',
     });

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import axios from 'axios';
 import { Link } from 'react-router-dom';
 import './AdmProdutos.css';
 import type { Produto, ProdutoRequest } from '../../types/Produto';
@@ -26,13 +27,22 @@ function AdmProdutos() {
     const [arquivo, setArquivo] = useState<File | null>(null);
     const [editandoId, setEditandoId] = useState<number | null>(null);
     const [excluindo, setExcluindo] = useState<Produto | null>(null);
+    const [excluindoEmAndamento, setExcluindoEmAndamento] = useState(false);
     const [alterandoAtivo, setAlterandoAtivo] = useState<Produto | null>(null);
     const [atualizandoAtivo, setAtualizandoAtivo] = useState(false);
-    const [erroAtivo, setErroAtivo] = useState('');
-    const [mensagemAtivo, setMensagemAtivo] = useState('');
+    const [erroLista, setErroLista] = useState('');
+    const [mensagemLista, setMensagemLista] = useState('');
     const [erro, setErro] = useState('');
     const [mensagem, setMensagem] = useState('');
     const [salvando, setSalvando] = useState(false);
+    const formularioRef = useRef<HTMLDivElement | null>(null);
+
+    function mensagemErroRequisicao(falha: unknown, padrao: string) {
+        if (axios.isAxiosError(falha) && falha.response?.status === 401) {
+            return 'Sua sessão expirou ou você não está autenticado. Faça login novamente.';
+        }
+        return padrao;
+    }
 
     useEffect(() => {
         if (!sessionStorage.getItem('token')) return;
@@ -75,8 +85,11 @@ function AdmProdutos() {
         setEditandoId(id);
         setFormulario(dados);
         setArquivo(null);
+        setAlterandoAtivo(null);
+        setExcluindo(null);
         setErro('');
         setMensagem('');
+        formularioRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     async function salvar(evento: FormEvent<HTMLFormElement>) {
@@ -108,31 +121,34 @@ function AdmProdutos() {
                 setProdutos((anteriores) => [...anteriores, novo]);
                 setMensagem('Produto cadastrado!');
             } else {
-                const atualizado = await produtoService.atualizar(editandoId, dados);
+                const atualizado = await produtoService.atualizar(editandoId, dados, arquivo ?? undefined);
                 setProdutos((anteriores) =>
                     anteriores.map((item) => (item.id === editandoId ? atualizado : item))
                 );
                 setMensagem('Produto atualizado!');
             }
             limparFormulario();
-        } catch {
-            setErro('Não foi possível salvar o produto!');
+        } catch (falha) {
+            setErro(mensagemErroRequisicao(falha, 'Não foi possível salvar o produto!'));
         } finally {
             setSalvando(false);
         }
     }
 
     async function excluir() {
-        if (!excluindo) return;
+        if (!excluindo || excluindoEmAndamento) return;
+        setExcluindoEmAndamento(true);
+        setErroLista('');
+        setMensagemLista('');
         try {
             await produtoService.excluir(excluindo.id);
             setProdutos((anteriores) => anteriores.filter((item) => item.id !== excluindo.id));
             if (editandoId === excluindo.id) limparFormulario();
-            setMensagem('Produto excluído.');
-            setErro('');
-        } catch {
-            setErro('Não foi possível excluir o produto.');
+            setMensagemLista('Produto excluído com sucesso.');
+        } catch (falha) {
+            setErroLista(mensagemErroRequisicao(falha, 'Não foi possível excluir o produto.'));
         } finally {
+            setExcluindoEmAndamento(false);
             setExcluindo(null);
         }
     }
@@ -141,16 +157,16 @@ function AdmProdutos() {
         if (!alterandoAtivo || atualizandoAtivo) return;
         const { id, ...dados } = alterandoAtivo;
         setAtualizandoAtivo(true);
-        setErroAtivo('');
-        setMensagemAtivo('');
+        setErroLista('');
+        setMensagemLista('');
         try {
             const atualizado = await produtoService.atualizar(id, { ...dados, ativo: !dados.ativo });
             setProdutos((anteriores) =>
                 anteriores.map((item) => (item.id === id ? atualizado : item))
             );
-            setMensagemAtivo(`Produto ${atualizado.ativo ? 'ativado' : 'inativado'}.`);
-        } catch {
-            setErroAtivo('Não foi possível alterar o status do produto.');
+            setMensagemLista(`Produto ${atualizado.ativo ? 'ativado' : 'inativado'} com sucesso.`);
+        } catch (falha) {
+            setErroLista(mensagemErroRequisicao(falha, 'Não foi possível alterar o status do produto.'));
         } finally {
             setAtualizandoAtivo(false);
             setAlterandoAtivo(null);
@@ -167,7 +183,7 @@ function AdmProdutos() {
                 <nav className="cadastro_caminho">
                     <Link to="/">Início</Link> / <span>Administração</span> / <span>Cadastro</span>
                 </nav>
-                <div className="cadastro_card">
+                <div ref={formularioRef} className="cadastro_card">
                     <div className="cadastro_cabecalho">
                         <h2>{editandoId === null ? 'Cadastrar Novo Produto' : 'Editar Produto'}</h2>
                     </div>
@@ -317,7 +333,7 @@ function AdmProdutos() {
                                         id="avaliacao"
                                         name="avaliacao"
                                         placeholder="5"
-                                        min={1}
+                                        min={0}
                                         max={5}
                                         step="0.5"
                                         value={formulario.avaliacao}
@@ -370,58 +386,85 @@ function AdmProdutos() {
                 {/* LISTA DE PRODUTOS CADASTRADOS */}
                 <div className="lista_adm_card">
                     <h3>Produtos Cadastrados</h3>
-                    {erroAtivo && (
+                    {erroLista && (
                         <p role="alert" className="mensagem_erro">
-                            {erroAtivo}
+                            {erroLista}
                         </p>
                     )}
-                    {mensagemAtivo && (
+                    {mensagemLista && (
                         <p role="status" className="mensagem_sucesso">
-                            {mensagemAtivo}
+                            {mensagemLista}
                         </p>
                     )}
                     {alterandoAtivo && (
-                        <div className="confirmacao_box" role="dialog">
-                            <p>
-                                Deseja {alterandoAtivo.ativo ? 'inativar' : 'ativar'} o produto{' '}
-                                <strong>{alterandoAtivo.nome}</strong>?
-                            </p>
-                            <div className="confirmacao_acoes">
-                                <button
-                                    type="button"
-                                    className="botao_primario"
-                                    onClick={confirmarAlteracaoAtivo}
-                                    disabled={atualizandoAtivo}
-                                >
-                                    {atualizandoAtivo ? 'Atualizando...' : 'Confirmar'}
-                                </button>
-                                <button
-                                    type="button"
-                                    className="botao_secundario"
-                                    onClick={() => setAlterandoAtivo(null)}
-                                >
-                                    Cancelar
-                                </button>
+                        <div
+                            className="modal_overlay"
+                            onClick={() => !atualizandoAtivo && setAlterandoAtivo(null)}
+                        >
+                            <div
+                                className="confirmacao_box"
+                                role="dialog"
+                                aria-modal="true"
+                                onClick={(evento) => evento.stopPropagation()}
+                            >
+                                <p>
+                                    Deseja {alterandoAtivo.ativo ? 'inativar' : 'ativar'} o produto{' '}
+                                    <strong>{alterandoAtivo.nome}</strong>?
+                                </p>
+                                <div className="confirmacao_acoes">
+                                    <button
+                                        type="button"
+                                        className="botao_primario"
+                                        onClick={confirmarAlteracaoAtivo}
+                                        disabled={atualizandoAtivo}
+                                    >
+                                        {atualizandoAtivo ? 'Atualizando...' : 'Confirmar'}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="botao_secundario"
+                                        onClick={() => setAlterandoAtivo(null)}
+                                        disabled={atualizandoAtivo}
+                                    >
+                                        Cancelar
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     )}
                     {excluindo && (
-                        <div className="confirmacao_box" role="dialog">
-                            <p>
-                                Tem certeza que deseja excluir o produto{' '}
-                                <strong>{excluindo.nome}</strong>?
-                            </p>
-                            <div className="confirmacao_acoes">
-                                <button type="button" className="botao_perigo" onClick={excluir}>
-                                    Confirmar exclusão
-                                </button>
-                                <button
-                                    type="button"
-                                    className="botao_secundario"
-                                    onClick={() => setExcluindo(null)}
-                                >
-                                    Cancelar
-                                </button>
+                        <div
+                            className="modal_overlay"
+                            onClick={() => !excluindoEmAndamento && setExcluindo(null)}
+                        >
+                            <div
+                                className="confirmacao_box"
+                                role="dialog"
+                                aria-modal="true"
+                                onClick={(evento) => evento.stopPropagation()}
+                            >
+                                <p>
+                                    Tem certeza que deseja excluir o produto{' '}
+                                    <strong>{excluindo.nome}</strong>?
+                                </p>
+                                <div className="confirmacao_acoes">
+                                    <button
+                                        type="button"
+                                        className="botao_perigo"
+                                        onClick={excluir}
+                                        disabled={excluindoEmAndamento}
+                                    >
+                                        {excluindoEmAndamento ? 'Excluindo...' : 'Confirmar exclusão'}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="botao_secundario"
+                                        onClick={() => setExcluindo(null)}
+                                        disabled={excluindoEmAndamento}
+                                    >
+                                        Cancelar
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     )}
@@ -430,7 +473,10 @@ function AdmProdutos() {
                     ) : (
                         <ul className="lista_adm_produtos">
                             {produtos.map((produto) => (
-                                <li key={produto.id} className="item_adm_produto">
+                                <li
+                                    key={produto.id}
+                                    className={`item_adm_produto ${editandoId === produto.id ? 'em_edicao' : ''}`}
+                                >
                                     <img
                                         src={`${URL_API}${produto.imagem}`}
                                         alt={produto.nome}
@@ -439,7 +485,7 @@ function AdmProdutos() {
                                     <div className="info_adm_produto">
                                         <strong>{produto.nome}</strong>
                                         <span>
-                                            {produto.preco.toLocaleString('pt-BR', {
+                                            {(produto.preco ?? 0).toLocaleString('pt-BR', {
                                                 style: 'currency',
                                                 currency: 'BRL',
                                             })}{' '}
@@ -457,14 +503,20 @@ function AdmProdutos() {
                                         <button
                                             type="button"
                                             className="botao_secundario"
-                                            onClick={() => setAlterandoAtivo(produto)}
+                                            onClick={() => {
+                                                setExcluindo(null);
+                                                setAlterandoAtivo(produto);
+                                            }}
                                         >
                                             {produto.ativo ? 'Inativar' : 'Ativar'}
                                         </button>
                                         <button
                                             type="button"
                                             className="botao_perigo"
-                                            onClick={() => setExcluindo(produto)}
+                                            onClick={() => {
+                                                setAlterandoAtivo(null);
+                                                setExcluindo(produto);
+                                            }}
                                         >
                                             Excluir
                                         </button>
