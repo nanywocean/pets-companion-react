@@ -248,7 +248,6 @@ export default function CadastroProduto() {
 
                         {/* Upload da imagem do produto */}
                         <div className="cadastro_campo">
-                            <label htmlFor="imagemProduto">Imagem do produto</label>
                             <input
                                 ref={inputImagemRef}
                                 id="imagemProduto"

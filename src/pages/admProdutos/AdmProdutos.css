@@ -2,8 +2,10 @@
 
 .cadastro_container {
     width: 100%;
-    padding: 20px 14px 32px;
-    max-width: 800px;
+    max-width: 1180px;
+    /* ajuste para o mesmo max-width da header, se for diferente */
+    margin: 0 auto;
+    padding: 24px 32px 40px;
 }
 
 /* ---------- CAMINHO DE NAVEGAÇÃO ---------- */
@@ -40,8 +42,6 @@
     display: flex;
     justify-content: center;
 }
-
-
 
 .cadastro_form {
     display: flex;
@@ -110,40 +110,42 @@
     margin-bottom: 6px;
 }
 
-/* 16px nos campos evita o zoom automático do iPhone */
-input,
-select,
-textarea {
+/* Padrão igual ao .form-login input (exceto checkbox) */
+.cadastro_form input:not([type="checkbox"]),
+.cadastro_form select,
+.cadastro_form textarea {
     width: 100%;
-    padding: 10px 12px;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    color: #0b2248;
-    border: 1.5px solid #0b2248;
-    border-radius: 6px;
-    background-color: #fff;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--fundo-bege, #f3ece0);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--azul-escuro, #0b2248);
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #888;
+.cadastro_form input:not([type="checkbox"])::placeholder,
+.cadastro_form textarea::placeholder {
+    color: #7d7d7d;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid #efb93b;
+.cadastro_form input:not([type="checkbox"]):focus,
+.cadastro_form select:focus,
+.cadastro_form textarea:focus {
+    outline: 2px solid var(--azul-escuro, #0b2248);
 }
 
-select {
-    padding: 4px;
+.cadastro_form select {
+    padding: 12px 18px;
 }
 
-select option {
+.cadastro_form select option {
     padding: 6px 8px;
 }
 
-textarea {
+/* Textarea mantém cantos levemente arredondados por ter múltiplas linhas */
+.cadastro_form textarea {
+    border-radius: 18px;
     resize: vertical;
     line-height: 1.4;
     min-height: 140px;
@@ -175,7 +177,8 @@ textarea {
 }
 
 .avaliacao_linha input {
-    width: 82px;
+    width: 96px;
+    text-align: center;
 }
 
 /* botão (tamanho bom para o dedo) */
@@ -205,19 +208,26 @@ textarea {
 .lista_categorias {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 16px;
+    gap: 16px 36px;
+    /* mais espaço entre uma categoria e outra */
 }
 
 .categoria_opcao {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 14px;
+    /* aumenta o espaço entre a caixa e o texto */
     margin-bottom: 0;
     cursor: pointer;
 }
 
-.categoria_opcao input {
-    width: auto;
+.categoria_opcao input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--azul-escuro, #0b2248);
+    cursor: pointer;
 }
 
 .mensagem_erro {
@@ -332,9 +342,9 @@ textarea {
 
 /* ---------- CELULARES MUITO PEQUENOS (até 360px) ---------- */
 
-@media (max-width: 360px) {
+@media (min-width: 768px) {
     .cadastro_container {
-        padding: 14px 10px 24px;
+        padding: 32px 32px 48px;
     }
 
     .cadastro_form {

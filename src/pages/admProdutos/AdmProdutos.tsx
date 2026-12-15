@@ -174,7 +174,7 @@ function AdmProdutos() {
                     <form className="cadastro_form" onSubmit={salvar}>
                         {/* COLUNA DA IMAGEM */}
                         <div className="coluna_imagem">
-                            <span className="rotulo">Imagem do Produto</span>
+                            <span className="rotulo"></span>
                             <label htmlFor="imagem" className="caixa_imagem">
                                 {previaImagem ? (
                                     <img
@@ -347,8 +347,8 @@ function AdmProdutos() {
                                     {salvando
                                         ? 'Salvando...'
                                         : editandoId === null
-                                          ? 'salvar cadastro'
-                                          : 'atualizar produto'}
+                                            ? 'salvar cadastro'
+                                            : 'atualizar produto'}
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M128 128L128 512L512 512L512 237.3L402.7 128L128 128zM96 128C96 110.3 110.3 96 128 96L402.7 96C411.2 96 419.3 99.4 425.3 105.4L534.6 214.7C540.6 220.7 544 228.8 544 237.3L544 512C544 529.7 529.7 544 512 544L128 544C110.3 544 96 529.7 96 512L96 128zM192 128L192 224L384 224L384 128L192 128zM320 288C364.2 288 400 323.8 400 368C400 412.2 364.2 448 320 448C275.8 448 240 412.2 240 368C240 323.8 275.8 288 320 288zM320 320C293.5 320 272 341.5 272 368C272 394.5 293.5 416 320 416C346.5 416 368 394.5 368 368C368 341.5 346.5 320 320 320z" />
                                     </svg>
